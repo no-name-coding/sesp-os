@@ -1,0 +1,13 @@
+# boot-screen-winkel
+- 0   : lines
+- 60  : hex
+- 90  : star
+- 120 : lines
+- 150 : star
+- 180 : hex
+- 210 : lines
+- 240 : hex
+- 270 : star
+- 300 : lines
+- 330 : star
+- 360 : hex
