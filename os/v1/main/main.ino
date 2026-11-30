@@ -107,37 +107,59 @@ void openMainMenu() {
     "Netzwerk",
     "Zeug"
   };
+  openMainMenu(menus, 4);
+}
+
+
+
+//menu rendering
+void openMainMenu(String menusAll[], int length) {
+  String menus[4];
+  getListElement(menusAll, menus, 0, 4, length);
   int selected = 0;
+  int down = 0;
   showMenu(menus, selected);
   bool draw = false;
   while (digitalRead(JOY_SW) == HIGH) {
-  int joyY = analogRead(JOY_VRY);
-  if (joyY < 1500) {
-    selected -= 1;
-    draw = true;
-  }
-  if (joyY > 2500) {
-    selected += 1;
-    draw = true;
-  }
-  if (draw) {
-    if (selected < 0) {
-      selected = 3;
+    int joyY = analogRead(JOY_VRY);
+    if (joyY < 1500) {
+      selected -= 1;
+      draw = true;
     }
-    if (selected > 3) {
-      selected = 0;
+    if (joyY > 2500) {
+      selected += 1;
+      draw = true;
     }
-    showMenu(menus, selected);
-    while (joyY < 1500 || joyY > 2500) {
-      joyY = analogRead(JOY_VRY);
-      delay(10);
+    if (draw) {
+      if (selected < 0) {
+        if (down > 0) {
+          selected = 0;
+          down -= 1;
+        } else {
+          selected = 3;
+          down = max(length - 4, 0);
+        }
+      }
+      if (selected > 3) {
+       if (down < max(length - 4, 0)) {
+        selected = 3;
+         down += 1;
+        } else {
+          selected = 0;
+          down = 0;
+        }
+      }
+      getListElement(menusAll, menus, down, 4, length);
+      showMenu(menus, selected);
+      while (joyY < 1500 || joyY > 2500) {
+        joyY = analogRead(JOY_VRY);
+        delay(10);
+      }
+      draw = false;
     }
-    draw = false;
-  }
   delay(10);
   }
 }
-
 void showMenu(String menus[], int selected) {
     tft.fillScreen(COLOR_BLACK);
     int menuCount = 4;
@@ -150,8 +172,8 @@ void showMenu(String menus[], int selected) {
         int y = startY + i * (boxHeight + spacing);
         // background
         uint16_t bgColor = (i == selected)
-                           ? COLOR_TURQUOISE
-                           : COLOR_DARK_BLUE;
+                           ? COLOR_GREEN
+                           : COLOR_DARK_GREEN;
         uint16_t textColor = COLOR_WHITE;
         tft.fillRoundRect(startX, y, boxWidth, boxHeight, 6, bgColor);
         // centered text
@@ -170,4 +192,23 @@ void showMenu(String menus[], int selected) {
         tft.setCursor(textX, textY);
         tft.print(menus[i]);
     }
+}
+
+
+
+//utils
+void getListElement(
+  String list[],
+  String result[],
+  int element,
+  int length,
+  int listLength
+) {
+  for (int i = 0; i < length; i++) {
+    if (i + element < listLength) {
+      result[i] = list[i + element];
+    } else {
+      result[i] = "";
+    }
+  }
 }
