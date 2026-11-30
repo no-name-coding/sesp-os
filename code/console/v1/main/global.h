@@ -1,0 +1,42 @@
+#ifndef SHARED_H
+#define SHARED_H
+
+#include <Arduino.h>
+#include <SPI.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7735.h>
+
+// Display
+#define TFT_CS    5
+#define TFT_DC    16
+#define TFT_RST   17
+#define TFT_SCLK  18
+#define TFT_MOSI  23
+extern Adafruit_ST7735 tft;
+#define SCREEN_WIDTH  160
+#define SCREEN_HEIGHT 128
+
+// Joystick
+#define JOY_SW    25
+#define JOY_VRY   34
+#define JOY_VRX   35
+
+// Mikrofon
+#define MIC_PIN   32
+
+// Farben
+#define COLOR_BLACK            0x0000  // schwarz
+#define COLOR_WHITE            0xFFFF  // weiß
+#define COLOR_RED              0xF800  // rot
+#define COLOR_TURQUOISE_GREEN  0x06B0  // Türkisgrün
+#define COLOR_GREEN            0x07E0  // Grün
+#define COLOR_DARK_GREEN       0x03E0  // Dunkelgrün
+#define COLOR_TURQUOISE        0x06FF  // Türkis
+#define COLOR_DARK_TURQUOISE   0x03EF  // Dunkeltürkis
+#define COLOR_DARK_BLUE        0x0010  // Dunkelblau
+#define COLOR_BLUE             0x001F  // blau
+#define COLOR_YELLOW           0xFFE0  // gelb
+#define COLOR_CYAN             0x07FF  // cyan
+#define COLOR_MAGENTA          0xF81F  // magenta
+
+#endif

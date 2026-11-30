@@ -1,21 +1,6 @@
 // SESP GAME OS 0.1
-#include <SPI.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_ST7735.h>
-
-
-// hardware-config
-#define TFT_CS    5
-#define TFT_DC    16
-#define TFT_RST   17
-#define TFT_SCLK  18
-#define TFT_MOSI  23
-
-#define JOY_SW    25
-#define JOY_VRY   34
-#define JOY_VRX   35
-
-#define MIC_PIN   32
+#include "global.h"
+#include "apps.h"
 
 // display initialisation
 Adafruit_ST7735 tft = Adafruit_ST7735(
@@ -23,22 +8,6 @@ Adafruit_ST7735 tft = Adafruit_ST7735(
   TFT_DC,
   TFT_RST
 );
-#define SCREEN_WIDTH  160
-#define SCREEN_HEIGHT 128
-
-#define COLOR_BLACK            0x0000  // schwarz
-#define COLOR_WHITE            0xFFFF  // weiß
-#define COLOR_RED              0xF800  // rot
-#define COLOR_TURQUOISE_GREEN  0x06B0  // Türkisgrün
-#define COLOR_GREEN            0x07E0  // Grün
-#define COLOR_DARK_GREEN       0x03E0  // Dunkelgrün
-#define COLOR_TURQUOISE        0x06FF  // Türkis
-#define COLOR_DARK_TURQUOISE   0x03EF  // Dunkeltürkis
-#define COLOR_DARK_BLUE        0x0010  // Dunkelblau
-#define COLOR_BLUE             0x001F  // blau
-#define COLOR_YELLOW           0xFFE0  // gelb
-#define COLOR_CYAN             0x07FF  // cyan
-#define COLOR_MAGENTA          0xF81F  // magenta
 
 // setup
 void setup() {
@@ -53,7 +22,7 @@ void setup() {
   pinMode(JOY_VRX, INPUT);
   pinMode(JOY_VRY, INPUT);
   pinMode(MIC_PIN, INPUT);
-  for (int i=0 ; i<5 ; i++) {
+  for (int i=0 ; i<2 ; i++) {
     delay(80);
     showBootScreen(150);
     delay(80);
@@ -64,7 +33,7 @@ void setup() {
     showBootScreen(90);
   }
   if (digitalRead(JOY_SW) == LOW) {
-    openBios();
+    startBios();
   }
 }
 
@@ -122,13 +91,4 @@ void showBootScreen(float rotation) {
   tft.setTextColor(COLOR_WHITE);
   tft.setCursor(60, 118);
   tft.print("sesp-game-os 0.1");
-}
-
-//bios
-void openBios() {
-  tft.fillScreen(COLOR_BLACK);
-  tft.setTextSize(1);
-  tft.setTextColor(COLOR_WHITE);
-  tft.setCursor(5, 5);
-  tft.print("BIOS (sesp-game-os 0.1)");
 }
