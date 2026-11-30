@@ -1,13 +1,14 @@
 // SESP GAME OS 0.1
 #include "global.h"
 #include "apps.h"
-
 // display initialisation
 Adafruit_ST7735 tft = Adafruit_ST7735(
   TFT_CS,
   TFT_DC,
   TFT_RST
 );
+
+
 
 // setup
 void setup() {
@@ -37,11 +38,14 @@ void setup() {
   }
 }
 
+
+
 // main
 void loop() {
-
-
+  openMainMenu();
 }
+
+
 
 // start-screen
 void showBootScreen(float rotation) {
@@ -91,4 +95,79 @@ void showBootScreen(float rotation) {
   tft.setTextColor(COLOR_WHITE);
   tft.setCursor(60, 118);
   tft.print("sesp-game-os 0.1");
+}
+
+
+
+//main-menu
+void openMainMenu() {
+  String menus[] = {
+    "Games",
+    "Store",
+    "Netzwerk",
+    "Zeug"
+  };
+  int selected = 0;
+  showMenu(menus, selected);
+  bool draw = false;
+  while (digitalRead(JOY_SW) == HIGH) {
+  int joyY = analogRead(JOY_VRY);
+  if (joyY < 1500) {
+    selected -= 1;
+    draw = true;
+  }
+  if (joyY > 2500) {
+    selected += 1;
+    draw = true;
+  }
+  if (draw) {
+    if (selected < 0) {
+      selected = 3;
+    }
+    if (selected > 3) {
+      selected = 0;
+    }
+    showMenu(menus, selected);
+    while (joyY < 1500 || joyY > 2500) {
+      joyY = analogRead(JOY_VRY);
+      delay(10);
+    }
+    draw = false;
+  }
+  delay(10);
+  }
+}
+
+void showMenu(String menus[], int selected) {
+    tft.fillScreen(COLOR_BLACK);
+    int menuCount = 4;
+    int boxWidth = 130;
+    int boxHeight = 24;
+    int spacing = 5;
+    int startX = (160 - boxWidth) / 2;
+    int startY = 7;
+    for (int i = 0; i < menuCount; i++) {
+        int y = startY + i * (boxHeight + spacing);
+        // background
+        uint16_t bgColor = (i == selected)
+                           ? COLOR_TURQUOISE
+                           : COLOR_DARK_BLUE;
+        uint16_t textColor = COLOR_WHITE;
+        tft.fillRoundRect(startX, y, boxWidth, boxHeight, 6, bgColor);
+        // centered text
+        tft.setTextSize(1);
+        tft.setTextColor(textColor);
+        int16_t x1, y1;
+        uint16_t w, h;
+        tft.getTextBounds(
+            menus[i],
+            0, 0,
+            &x1, &y1,
+            &w, &h
+        );
+        int textX = startX + (boxWidth - w) / 2;
+        int textY = y + (boxHeight - h) / 2;
+        tft.setCursor(textX, textY);
+        tft.print(menus[i]);
+    }
 }
