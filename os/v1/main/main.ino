@@ -105,15 +105,23 @@ void openMainMenu() {
     "Games",
     "Store",
     "Netzwerk",
-    "Zeug"
+    "Settings"
   };
-  openMainMenu(menus, 4);
+  int openApp = -1;
+  renderMenu(menus, 4, openApp);
+  switch (openApp) {
+    case 2: showError(000, "opened network app"); break;
+    default:
+    showError(101, "app-selection-error");
+    delay(1000);
+    break;
+  }
 }
 
 
 
 //menu rendering
-void openMainMenu(String menusAll[], int length) {
+void renderMenu(String menusAll[], int length, int &retVar) {
   String menus[4];
   getListElement(menusAll, menus, 0, 4, length);
   int selected = 0;
@@ -122,11 +130,11 @@ void openMainMenu(String menusAll[], int length) {
   bool draw = false;
   while (digitalRead(JOY_SW) == HIGH) {
     int joyY = analogRead(JOY_VRY);
-    if (joyY < 1500) {
+    if (joyY < 1000) {
       selected -= 1;
       draw = true;
     }
-    if (joyY > 2500) {
+    if (joyY > 3000) {
       selected += 1;
       draw = true;
     }
@@ -151,14 +159,14 @@ void openMainMenu(String menusAll[], int length) {
       }
       getListElement(menusAll, menus, down, 4, length);
       showMenu(menus, selected);
-      while (joyY < 1500 || joyY > 2500) {
+      while (joyY < 1000 || joyY > 3000) {
         joyY = analogRead(JOY_VRY);
         delay(10);
       }
       draw = false;
     }
-  delay(10);
   }
+  retVar = selected + down;
 }
 void showMenu(String menus[], int selected) {
     tft.fillScreen(COLOR_BLACK);
@@ -192,6 +200,17 @@ void showMenu(String menus[], int selected) {
         tft.setCursor(textX, textY);
         tft.print(menus[i]);
     }
+}
+
+
+
+//error
+void showError(int num, String text) {
+  tft.fillScreen(COLOR_BLACK);
+  tft.setTextSize(2);
+  tft.setTextColor(COLOR_RED);
+  tft.setCursor(10, 10);
+  tft.print(String(num) + ": " + text);
 }
 
 
