@@ -8,7 +8,7 @@ Adafruit_ST7735 tft = Adafruit_ST7735(
   TFT_RST
 );
 
-
+joyStick joyStick1 = joyStick((int[]){JOY_SW, JOY_VRX, JOY_VRY});
 
 // setup
 void setup() {

@@ -1,5 +1,41 @@
 #include "global.h"
 
+
+
+//joyStick
+joyStick::joyStick(int pins[]) {
+  for (int i = 0; i < 3; i++) {
+    this->pins[i] = pins[i];
+  }
+  pinMode(pins[0], INPUT_PULLUP);
+  pinMode(pins[1], INPUT);
+  pinMode(pins[2], INPUT);
+}
+void joyStick::read() {
+  posX = analogRead(pins[1]);
+  posY = analogRead(pins[2]);
+  if (posX > 3500) {
+    xPos = -1;
+  } else {
+    if (posX < 500) {
+      xPos = 1;
+    } else {
+      xPos = 0;
+    }
+  }
+  if (posY > 3500) {
+    yPos = -1;
+  } else {
+    if (posY < 500) {
+      yPos = 1;
+    } else {
+      yPos = 0;
+    }
+  }
+}
+
+
+
 //menu rendering
 void renderMenu(String menusAll[], int length, int &retVar) {
   String menus[4];
@@ -14,12 +50,12 @@ void renderMenu(String menusAll[], int length, int &retVar) {
     digitalRead(JOY_SW) == HIGH
     && loopOut
   ) {
-    int joyY = analogRead(JOY_VRY);
-    if (joyY < 500) {
+    joyStick1.read();
+    if (joyStick1.yPos == 1) {
       selected -= 1;
       draw = true;
     }
-    if (joyY > 3500) {
+    if (joyStick1.yPos == -1) {
       selected += 1;
       draw = true;
     }
@@ -44,13 +80,13 @@ void renderMenu(String menusAll[], int length, int &retVar) {
       }
       getListElement(menusAll, menus, down, 4, length);
       showMenu(menus, selected);
-      while (joyY < 1000 || joyY > 3000) {
-        joyY = analogRead(JOY_VRY);
+      while (!(joyStick1.yPos == 0)) {
+        joyStick1.read();
         delay(10);
       }
       draw = false;
     }
-    bool joyXR = analogRead(JOY_VRX) < 1000;
+    bool joyXR = (joyStick1.xPos == 1);
     if (joyXR) {
       joyXwR = true;
     }

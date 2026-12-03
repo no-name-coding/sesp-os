@@ -16,11 +16,6 @@ extern Adafruit_ST7735 tft;
 #define SCREEN_WIDTH  160
 #define SCREEN_HEIGHT 128
 
-// Joystick
-#define JOY_SW    25
-#define JOY_VRY   34
-#define JOY_VRX   35
-
 // Mikrofon
 #define MIC_PIN   32
 
@@ -43,5 +38,22 @@ void renderMenu(String menusAll[], int length, int &retVar);
 void showMenu(String menus[], int selected);
 void showError(int num, String text);
 void getListElement(String list[], String result[], int element, int length, int listLength);
+
+// Joystick
+class joyStick {
+  public:
+    joyStick(int pins[]);
+    void read();
+    int xPos;
+    int yPos;
+  private:
+    int posX;
+    int posY;
+    int pins[3];
+};
+#define JOY_SW    25
+#define JOY_VRY   34
+#define JOY_VRX   35
+extern joyStick joyStick1;
 
 #endif
