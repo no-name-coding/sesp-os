@@ -39,4 +39,9 @@ extern Adafruit_ST7735 tft;
 #define COLOR_CYAN             0x07FF  // cyan
 #define COLOR_MAGENTA          0xF81F  // magenta
 
+void renderMenu(String menusAll[], int length, int &retVar);
+void showMenu(String menus[], int selected);
+void showError(int num, String text);
+void getListElement(String list[], String result[], int element, int length, int listLength);
+
 #endif
