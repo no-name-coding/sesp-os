@@ -8,6 +8,8 @@ Adafruit_ST7735 tft = Adafruit_ST7735(
   TFT_RST
 );
 
+SPIClass sdSPI(HSPI);
+
 joyStick joyStick1 = joyStick((int[]){JOY_SW, JOY_VRX, JOY_VRY});
 
 // setup
@@ -23,6 +25,7 @@ void setup() {
   pinMode(JOY_VRX, INPUT);
   pinMode(JOY_VRY, INPUT);
   pinMode(MIC_PIN, INPUT);
+  while (!initSD()) {delay(100);}
   for (int i=0 ; i<2 ; i++) {
     delay(80);
     showBootScreen(150);
@@ -36,6 +39,21 @@ void setup() {
   if (digitalRead(JOY_SW) == LOW) {
     startBios();
   }
+}
+
+
+
+// sd-setup
+bool initSD() {
+  pinMode(SD_CS, OUTPUT);
+  digitalWrite(SD_CS, HIGH);
+  delay(200);
+  sdSPI.begin(SD_SCLK, SD_MISO, SD_MOSI, SD_CS);
+  delay(200);
+  if (!SD.begin(SD_CS, sdSPI, 400000)) {
+    return false;
+  }
+  return true;
 }
 
 

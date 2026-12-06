@@ -1,5 +1,5 @@
-#include "../global.h"
-#include "../apps.h"
+#include "../../global.h"
+#include "../../apps.h"
 
 //bios
 void startBios() {
@@ -25,4 +25,3 @@ void startBios() {
     delay(50);
   }
 }
-

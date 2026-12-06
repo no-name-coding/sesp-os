@@ -3,6 +3,7 @@
 
 #include <Arduino.h>
 #include <SPI.h>
+#include <SD.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
 
@@ -15,6 +16,13 @@
 extern Adafruit_ST7735 tft;
 #define SCREEN_WIDTH  160
 #define SCREEN_HEIGHT 128
+
+// SD-Karten-Shield
+#define SD_CS    27
+#define SD_SCLK  26
+#define SD_MISO  19
+#define SD_MOSI  21
+extern SPIClass sdSPI;
 
 // Mikrofon
 #define MIC_PIN   32
