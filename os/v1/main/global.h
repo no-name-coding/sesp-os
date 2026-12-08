@@ -29,6 +29,9 @@ extern SPIClass sdSPI;
 
 // Farben
 #define COLOR_BLACK            0x0000  // schwarz
+#define COLOR_DARK_GRAY        0x39E7  //dunkelgrau
+#define COLOR_GRAY             0x8410  // grau
+#define COLOR_LIGHT_GRAY       0xC618  // hellgrau
 #define COLOR_WHITE            0xFFFF  // weiß
 #define COLOR_RED              0xF800  // rot
 #define COLOR_TURQUOISE_GREEN  0x06B0  // Türkisgrün
