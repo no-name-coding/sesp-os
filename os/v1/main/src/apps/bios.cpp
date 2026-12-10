@@ -39,16 +39,29 @@ void startBios() {
     if (on == 0) {
       tft.setTextColor(COLOR_WHITE);
       tft.setCursor(5, 30);
-      tft.print("stick1-x: ");
-      tft.print(analogRead(JOY_VRX));
-      tft.print("    ");
+      tft.print("Stick 1");
       tft.setCursor(5, 45);
-      tft.print("stick1-y: ");
-      tft.print(analogRead(JOY_VRY));
-      tft.print("    ");
+      tft.print("x-pos: ");
+      tft.print(analogRead(JOY_VRX));
       tft.setCursor(5, 60);
-      tft.print("stick1-sw: ");
+      tft.print("y-pos: ");
+      tft.print(analogRead(JOY_VRY));
+      tft.setCursor(5, 75);
+      tft.print("sw:    ");
       tft.print(digitalRead(JOY_SW) == LOW ? "PRESSED " : "RELEASED"); 
+    }
+    if (on == 2) {
+      tft.setTextColor(COLOR_WHITE);
+      tft.setCursor(5, 30);
+      tft.print("SD-Card");
+      tft.setCursor(5, 45);
+      tft.print("size: ");
+      tft.print(SD.totalBytes() / (1024 * 1024));
+      tft.print("MB");
+      tft.setCursor(5, 60);
+      tft.print("free: ");
+      tft.print((SD.totalBytes() - SD.usedBytes()) / (1024 * 1024));
+      tft.print("MB");
     }
     joyStick1.read();
     if (joyStick1.yPos == 1 && selected > 0) {
