@@ -68,4 +68,17 @@ class joyStick {
 #define JOY_VRX   35
 extern joyStick joyStick1;
 
+//network
+class Network {
+  public:
+    Network();
+    void startup();
+    JsonDocument savedNetworks();
+    JsonDocument localNetworks();
+    void connect(String ssid, String password);
+  private:
+    String connected[2];
+    JsonDocument storage;
+};
+
 #endif
