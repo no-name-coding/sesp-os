@@ -2,5 +2,6 @@
 #define APPS_H
 
 void startBios();
+void startNetwork();
 
 #endif

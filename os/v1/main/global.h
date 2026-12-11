@@ -6,6 +6,7 @@
 #include <SD.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
+#include <ArduinoJson.h>
 
 // Display
 #define TFT_CS    5

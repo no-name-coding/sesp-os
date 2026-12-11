@@ -128,7 +128,7 @@ void openMainMenu() {
   int openApp = -1;
   renderMenu(menus, 4, openApp);
   switch (openApp) {
-    case 2: showError(000, "opened network app"); break;
+    case 2: startNetwork(); break;
     default:
     showError(101, "app-selection-error");
     delay(1000);
