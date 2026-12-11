@@ -25,7 +25,16 @@ void setup() {
   pinMode(JOY_VRX, INPUT);
   pinMode(JOY_VRY, INPUT);
   pinMode(MIC_PIN, INPUT);
-  while (!initSD()) {delay(100);}
+  showBootScreen(150);
+  int i = 0;
+  while (!initSD() && i<10) {
+    delay(100);
+    i++;
+  }
+  if (i > 9) {
+    showError(201, "SD-startup-error");
+    delay(99999999);
+  }
   for (int i=0 ; i<2 ; i++) {
     delay(80);
     showBootScreen(150);
